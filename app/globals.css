@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Energy Auction dApp CSS Variables */
+  --color-primary: #2C3930;
+  --color-secondary: #3F4F44;
+  --color-accent: #A27B5C;
+  --color-neutral: #DCD7C9;
+
+  /* shadcn/ui variables - Light theme */
+  --background: 220 13% 97%;
+  --foreground: 220 13% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 13% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 13% 9%;
+  --primary: 220 13% 9%;
+  --primary-foreground: 220 13% 97%;
+  --secondary: 220 13% 91%;
+  --secondary-foreground: 220 13% 9%;
+  --muted: 220 13% 91%;
+  --muted-foreground: 220 13% 46%;
+  --accent: 220 13% 91%;
+  --accent-foreground: 220 13% 9%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 13% 89%;
+  --input: 220 13% 89%;
+  --ring: 220 13% 9%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 220 13% 4%;
+  --foreground: 220 13% 97%;
+  --card: 220 13% 4%;
+  --card-foreground: 220 13% 97%;
+  --popover: 220 13% 4%;
+  --popover-foreground: 220 13% 97%;
+  --primary: 220 13% 97%;
+  --primary-foreground: 220 13% 9%;
+  --secondary: 220 13% 15%;
+  --secondary-foreground: 220 13% 97%;
+  --muted: 220 13% 15%;
+  --muted-foreground: 220 13% 64%;
+  --accent: 220 13% 15%;
+  --accent-foreground: 220 13% 97%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 13% 15%;
+  --input: 220 13% 15%;
+  --ring: 220 13% 91%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-neutral-100 text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .energy-gradient {
+    background: linear-gradient(135deg, #2C3930 0%, #3F4F44 100%);
+  }
+  
+  .accent-gradient {
+    background: linear-gradient(135deg, #A27B5C 0%, #916c52 100%);
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-sm bg-white/10 border border-white/20;
+  }
+  
+  .auction-card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-200;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200;
+  }
+  
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-600 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200;
+  }
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Focus styles for accessibility */
+.focus-visible:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent-500;
+}
+
+/* Loading skeleton styles */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
